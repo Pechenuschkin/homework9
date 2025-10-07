@@ -11,7 +11,7 @@ public class Main {
         inputArray1[2] = 27000;
         inputArray1[3] = 23500;
         inputArray1[4] = 25500;
-        int[] outputArray1 = new int[4];
+        float[] outputArray1 = new float[4];
 // Сумма выплат
         int sum = 0;
         for (int i : inputArray1) {
@@ -35,7 +35,7 @@ public class Main {
             }
         }
 // Среднее значение
-        int sum1 = 0;
+        float sum1 = 0f;
         int arrSize = inputArray1.length;
         for (int i : inputArray1) {
             sum1 += i;
@@ -72,21 +72,19 @@ public class Main {
         inputArray3[2] = 4000;
         inputArray3[3] = 7000;
         inputArray3[4] = 5500;
-        int[] outputArray3 = new int[5];
+        boolean[] outputArray3 = new boolean[5];
+        boolean bigBonuses = true;
         int bonuses = 5000;
-        int l = 0;
-        int p = outputArray3.length - 1;
+        int t = 0;
         for (int i : inputArray3) {
-            if (i >= bonuses) {
-                outputArray3[l] = i;
-                l++;
-            } else {
-                outputArray3[p] = i;
-                p--;
+            bigBonuses = (i >= bonuses);
+            if (bigBonuses) {
+                outputArray3[t] = bigBonuses;
             }
+            t++;
         }
-        System.out.println(Arrays.toString(inputArray3));
         System.out.println(Arrays.toString(outputArray3));
+        System.out.println(Arrays.toString(inputArray3));
 
         // Task # 4
         System.out.println();
@@ -98,18 +96,22 @@ public class Main {
         inputArray4[3] = 7000;
         inputArray4[4] = 5500;
         int[] outputArray4 = {3100, 3100, 3100, 3100, 3100};
-        int remains;
+        boolean remains = true;
         int k = 0;
         for (int i : inputArray4) {
-            remains = i - outputArray4[k];
-            k++;
-            if (remains < 0) {
-                System.out.println(" Баланс отрицательный ");
+            remains = 0 <= (i - outputArray4[k]);
+            if (0 > (i - outputArray4[k])) {
+                remains = false;
                 break;
             }
+            k++;
         }
-        System.out.println(Arrays.toString(inputArray4));
-        System.out.println(Arrays.toString(outputArray4));
+        if (remains) {
+            System.out.println(Arrays.toString(inputArray4));
+            System.out.println(Arrays.toString(outputArray4));
+        } else {
+            System.out.println(" Баланс отрицательный ");
+        }
 
         // Task # 5
         System.out.println();
@@ -123,7 +125,7 @@ public class Main {
         int[] outputArray5 = new int[1];
         int d = 0;
         for (int i : inputArray5) {
-            if (i < 0) {
+            if (i > 0) {
                 outputArray5[d]++;
             }
         }
